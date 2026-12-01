@@ -1,89 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Create a PAPER ROOM account.">
-    <title>Sign up | PAPER ROOM</title>
-    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create account — PAPER ROOM</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <header class="site-header">
-        <div class="wrap header-inner">
-            <a class="brand" href="index.html">
-                <img src="images/logo.jpg" alt="" width="56" height="56">
-                <span class="brand-text">
-                    <span class="brand-name">PAPER ROOM</span>
-                    <span class="brand-tag">Online Library</span>
-                </span>
-            </a>
-            <nav class="site-nav" aria-label="Main navigation">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="books.html">Catalogue</a></li>
-                    <li><a href="signup.html" aria-current="page">Sign Up</a></li>
-                    <li><a class="nav-cta" href="login.html">Log in</a></li>
-                </ul>
-            </nav>
-            <span class="role-tag">Guest view</span>
-        </div>
-    </header>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.jpg" alt="PAPER ROOM logo" />
+        <span class="brand-text">
+          <span class="brand-name">PAPER ROOM</span>
+          <span class="brand-tag">Online Library</span>
+        </span>
+      </a>
 
-    <main id="main" class="auth-main">
-        <div class="auth-card form-card">
-            <h1>Create account</h1>
-            <p class="hint"><span class="req" aria-hidden="true">*</span> marks a required field.</p>
-            <form action="#" method="post" class="form-stack">
-                <div class="field">
-                    <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
-                    <input type="text" id="name" name="name" autocomplete="name" required>
-                </div>
-                <div class="field">
-                    <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
-                    <input type="email" id="email" name="email" autocomplete="email" required>
-                </div>
-                <div class="field">
-                    <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
-                    <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" aria-describedby="password-hint" required>
-                    <p class="hint" id="password-hint">Use at least 8 characters.</p>
-                </div>
-                <div class="field">
-                    <label for="confirm">Confirm password <span class="req" aria-hidden="true">*</span></label>
-                    <input type="password" id="confirm" name="confirm" autocomplete="new-password" minlength="8" required>
-                </div>
-                    <fieldset>
-                        <legend>Account type <span class="req" aria-hidden="true">*</span></legend>
-                        <div class="radio-row">
-                            <label for="signup-user"><input type="radio" id="signup-user" name="role" value="user" checked> User</label>
-                            <label for="signup-admin"><input type="radio" id="signup-admin" name="role" value="admin"> Admin</label>
-                        </div>
-                        <p class="hint">Prototype only: the role selector shows the two kinds of account.</p>
-                    </fieldset>
-                <div class="form-actions">
-                    <button type="submit" class="btn">Create account</button>
-                </div>
-            </form>
-            <div class="form-links">
-                <p>Already have an account? <a href="login.html">Log in</a></p>
-                <p><a href="index.html">Back to home</a></p>
-            </div>
-        </div>
-    </main>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="books.html">Catalogue</a></li>
+          <li><a href="signup.html" aria-current="page">Sign Up</a></li>
+          <li><a href="login.html">Log in</a></li>
+          <li><span class="role-tag">Guest view</span></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <footer class="site-footer">
-        <div class="wrap">
-            <section aria-labelledby="about-title">
-                <h2 id="about-title">About PAPER ROOM</h2>
-                <p>PAPER ROOM is an online library that offers a wide range of books for readers of all ages and interests. Our mission is to provide easy access to knowledge and entertainment through our extensive collection of books.</p>
-            </section>
-            <p class="copyright">&copy; 2026 PAPER ROOM. All rights reserved.</p>
+  <main id="main" class="auth-main">
+    <section class="form-card auth-card" aria-labelledby="signup-heading">
+      <h1 id="signup-heading">Create account</h1>
+      <p class="hint">Join PAPER ROOM to browse and borrow books.</p>
+
+      <div id="auth-message" role="alert" aria-live="polite" hidden></div>
+
+      <form id="signup-form" class="form-stack" novalidate>
+        <div class="field">
+          <label for="signup-name">Full name <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="signup-name"
+            name="fullName"
+            type="text"
+            autocomplete="name"
+            placeholder="Your full name"
+            required
+          />
+          <p class="hint" id="signup-name-error" hidden></p>
         </div>
-    </footer>
+
+        <div class="field">
+          <label for="signup-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="signup-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="name@example.com"
+            required
+          />
+          <p class="hint" id="signup-email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="signup-password">Password <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="signup-password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            placeholder="Create a password"
+            required
+          />
+          <p class="hint" id="signup-password-hint">Use at least 8 characters.</p>
+          <p class="hint" id="signup-password-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="signup-confirm">Confirm password <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="signup-confirm"
+            name="confirmPassword"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            placeholder="Re-enter your password"
+            required
+          />
+          <p class="hint" id="signup-confirm-error" hidden></p>
+        </div>
+
+        <fieldset>
+          <legend>Account type <span class="req" aria-hidden="true">*</span></legend>
+          <div class="radio-row">
+            <label for="signup-role-user">
+              <input id="signup-role-user" name="role" type="radio" value="User" checked />
+              User
+            </label>
+            <label for="signup-role-admin">
+              <input id="signup-role-admin" name="role" type="radio" value="Admin" />
+              Admin
+            </label>
+          </div>
+          <p class="hint">Prototype only: the role selector shows the two kinds of account.</p>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Create account</button>
+          <a href="index.html" class="btn btn-ghost">Back to home</a>
+        </div>
+      </form>
+
+      <div class="form-links">
+        <p>Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <h2>About PAPER ROOM</h2>
+      <p>
+        PAPER ROOM is an online library that offers a wide range of books for readers of all ages
+        and interests. Our mission is to provide easy access to knowledge and entertainment through
+        our extensive collection of books.
+      </p>
+      <p class="copyright">&copy; 2026 PAPER ROOM. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
 </body>
 </html>
