@@ -1,0 +1,163 @@
+(function () {
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  }
+
+  function showFieldError(inputEl, errorEl, message) {
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.style.color = "var(--burgundy)";
+      errorEl.hidden = false;
+    }
+    if (inputEl) {
+      inputEl.setAttribute("aria-invalid", "true");
+    }
+  }
+
+  function clearFieldError(inputEl, errorEl) {
+    if (errorEl) {
+      errorEl.textContent = "";
+      errorEl.style.color = "";
+      errorEl.hidden = true;
+    }
+    if (inputEl) {
+      inputEl.removeAttribute("aria-invalid");
+    }
+  }
+
+  function validateLoginForm(form) {
+    const emailInput = form.querySelector("#login-email");
+    const passwordInput = form.querySelector("#login-password");
+    const emailError = form.querySelector("#login-email-error");
+    const passwordError = form.querySelector("#login-password-error");
+
+    clearFieldError(emailInput, emailError);
+    clearFieldError(passwordInput, passwordError);
+
+    let valid = true;
+    const email = emailInput ? emailInput.value.trim() : "";
+    const password = passwordInput ? passwordInput.value : "";
+
+    if (!email) {
+      showFieldError(emailInput, emailError, "Email is required.");
+      valid = false;
+    } else if (!isValidEmail(email)) {
+      showFieldError(emailInput, emailError, "Please enter a valid email address.");
+      valid = false;
+    }
+
+    if (!password) {
+      showFieldError(passwordInput, passwordError, "Password is required.");
+      valid = false;
+    }
+
+    if (!valid && !form.checkValidity()) {
+      const firstInvalid = form.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
+    }
+
+    return valid;
+  }
+
+  function validateSignupForm(form) {
+    const nameInput = form.querySelector("#signup-name");
+    const emailInput = form.querySelector("#signup-email");
+    const passwordInput = form.querySelector("#signup-password");
+    const confirmInput = form.querySelector("#signup-confirm");
+
+    const nameError = form.querySelector("#signup-name-error");
+    const emailError = form.querySelector("#signup-email-error");
+    const passwordError = form.querySelector("#signup-password-error");
+    const confirmError = form.querySelector("#signup-confirm-error");
+
+    clearFieldError(nameInput, nameError);
+    clearFieldError(emailInput, emailError);
+    clearFieldError(passwordInput, passwordError);
+    clearFieldError(confirmInput, confirmError);
+
+    let valid = true;
+    const fullName = nameInput ? nameInput.value.trim() : "";
+    const email = emailInput ? emailInput.value.trim() : "";
+    const password = passwordInput ? passwordInput.value : "";
+    const confirmPassword = confirmInput ? confirmInput.value : "";
+
+    if (!fullName) {
+      showFieldError(nameInput, nameError, "Full name is required.");
+      valid = false;
+    } else if (fullName.length < 2) {
+      showFieldError(nameInput, nameError, "Full name must be at least 2 characters.");
+      valid = false;
+    }
+
+    if (!email) {
+      showFieldError(emailInput, emailError, "Email is required.");
+      valid = false;
+    } else if (!isValidEmail(email)) {
+      showFieldError(emailInput, emailError, "Please enter a valid email address.");
+      valid = false;
+    }
+
+    if (!password) {
+      showFieldError(passwordInput, passwordError, "Password is required.");
+      valid = false;
+    } else if (password.length < 8) {
+      showFieldError(passwordInput, passwordError, "Password must be at least 8 characters.");
+      valid = false;
+    }
+
+    if (!confirmPassword) {
+      showFieldError(confirmInput, confirmError, "Please confirm your password.");
+      valid = false;
+    } else if (password !== confirmPassword) {
+      showFieldError(confirmInput, confirmError, "Passwords do not match.");
+      valid = false;
+    }
+
+    if (!valid && !form.checkValidity()) {
+      const firstInvalid = form.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
+    }
+
+    return valid;
+  }
+
+  function validateBookForm(form) {
+    const requiredFields = form.querySelectorAll("[required]");
+    let valid = true;
+
+    requiredFields.forEach((field) => {
+      const errorEl = form.querySelector(`#${field.id}-error`);
+      clearFieldError(field, errorEl);
+
+      if (!field.value.trim() || !field.checkValidity()) {
+        showFieldError(field, errorEl, field.validationMessage || "This field is required.");
+        valid = false;
+      }
+    });
+
+    return valid;
+  }
+
+  function attachRealtimeValidation() {
+    const inputs = document.querySelectorAll("form input, form select, form textarea");
+    inputs.forEach((input) => {
+      input.addEventListener("input", () => {
+        const errorEl = document.getElementById(`${input.id}-error`);
+        if (errorEl && !errorEl.hidden) {
+          clearFieldError(input, errorEl);
+        }
+      });
+    });
+  }
+
+  window.FormValidation = {
+    isValidEmail,
+    showFieldError,
+    clearFieldError,
+    validateLoginForm,
+    validateSignupForm,
+    validateBookForm,
+  };
+
+  document.addEventListener("DOMContentLoaded", attachRealtimeValidation);
+})();
