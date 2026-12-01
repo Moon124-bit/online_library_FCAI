@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search and browse the PAPER ROOM book catalogue.">
+    <title>Book catalogue | PAPER ROOM</title>
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo.jpg" alt="" width="56" height="56">
+                <span class="brand-text">
+                    <span class="brand-name">PAPER ROOM</span>
+                    <span class="brand-tag">Online Library</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html" aria-current="page">Catalogue</a></li>
+                    <li><a href="my-books.html">My Borrowed Books</a></li>
+                </ul>
+            </nav>
+            <span class="role-tag">User view</span>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-head" aria-labelledby="catalogue-title">
+            <div class="wrap page-head-inner">
+                <div>
+                    <h1 id="catalogue-title">Book catalogue</h1>
+                    <p>Browse every book in the library. Available books can be borrowed straight away.</p>
+                </div>
+                <img src="images/catalogue-hero.jpg" alt="A tablet showing The Quiet Mind next to a stack of books and a cup of coffee" width="900" height="620">
+            </div>
+        </section>
+
+        <div class="wrap section">
+            <section aria-labelledby="filter-title">
+                <h2 id="filter-title" class="sr-only">Search and filter</h2>
+                <form class="filter-form" action="books.html" method="get" role="search">
+                    <div class="field field-grow">
+                        <label for="search">Search by title or author</label>
+                        <input type="search" id="search" name="q" placeholder="For example: Python or Hawking">
+                    </div>
+                    <div class="field">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="">All categories</option>
+                        <option value="computer-science">Computer Science</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="finance">Finance</option>
+                        <option value="programming">Programming</option>
+                        <option value="science">Science</option>
+                        <option value="self-development">Self Development</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Search</button>
+                        <button type="reset" class="btn btn-ghost">Clear</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="section" aria-labelledby="results-title">
+                <h2 id="results-title">All books (12)</h2>
+                <ul class="book-grid">
+                    <li>
+                        <article class="book-card">
+                            <div class="cover cover-sci" aria-hidden="true"><span>A Brief History of Time</span></div>
+                            <div class="card-body">
+                                <h3>A Brief History of Time</h3>
+                                <p class="meta">by Stephen Hawking</p>
+                                <p class="meta">Science</p>
+                                <p>A general introduction to black holes, the Big Bang and the nature of time.</p>
+                                <p><span class="badge badge-available">Available</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-105">View details<span class="sr-only"> for A Brief History of Time</span></a>
+                                    <button type="button" class="btn btn-sm">Borrow book<span class="sr-only"> A Brief History of Time</span></button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <div class="cover cover-self" aria-hidden="true"><span>Atomic Habits</span></div>
+                            <div class="card-body">
+                                <h3>Atomic Habits</h3>
+                                <p class="meta">by James Clear</p>
+                                <p class="meta">Self Development</p>
+                                <p>A practical system for building good habits and breaking bad ones through small, steady changes.</p>
+                                <p><span class="badge badge-available">Available</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-106">View details<span class="sr-only"> for Atomic Habits</span></a>
+                                    <button type="button" class="btn btn-sm">Borrow book<span class="sr-only"> Atomic Habits</span></button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <img class="cover" src="images/cover-uncle-wiggily.jpg" alt="Cover of Bed Time Stories: Uncle Wiggily&#x27;s Travels" width="403" height="600" loading="lazy">
+                            <div class="card-body">
+                                <h3>Bed Time Stories: Uncle Wiggily&#x27;s Travels</h3>
+                                <p class="meta">by Howard R. Garis</p>
+                                <p class="meta">Fiction</p>
+                                <p>An illustrated edition of bedtime stories that follow Uncle Wiggily&#x27;s travels.</p>
+                                <p><span class="badge badge-available">Available</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-110">View details<span class="sr-only"> for Bed Time Stories: Uncle Wiggily&#x27;s Travels</span></a>
+                                    <button type="button" class="btn btn-sm">Borrow book<span class="sr-only"> Bed Time Stories: Uncle Wiggily&#x27;s Travels</span></button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <div class="cover cover-prog" aria-hidden="true"><span>Clean Code</span></div>
+                            <div class="card-body">
+                                <h3>Clean Code</h3>
+                                <p class="meta">by Robert C. Martin</p>
+                                <p class="meta">Programming</p>
+                                <p>A handbook of agile software craftsmanship that shows how to write code other people can read and maintain.</p>
+                                <p><span class="badge badge-borrowed">Borrowed</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-101">View details<span class="sr-only"> for Clean Code</span></a>
+                                    <button type="button" class="btn btn-sm" disabled>Currently unavailable</button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <img class="cover" src="images/cover-goosebumps.jpg" alt="Cover of I Live in Your Basement!" width="341" height="495" loading="lazy">
+                            <div class="card-body">
+                                <h3>I Live in Your Basement!</h3>
+                                <p class="meta">by R.L. Stine</p>
+                                <p class="meta">Fiction</p>
+                                <p>A spooky Goosebumps novel for young readers.</p>
+                                <p><span class="badge badge-borrowed">Borrowed</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-111">View details<span class="sr-only"> for I Live in Your Basement!</span></a>
+                                    <button type="button" class="btn btn-sm" disabled>Currently unavailable</button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <div class="cover cover-cs" aria-hidden="true"><span>Introduction to Algorithms</span></div>
+                            <div class="card-body">
+                                <h3>Introduction to Algorithms</h3>
+                                <p class="meta">by Thomas H. Cormen</p>
+                                <p class="meta">Computer Science</p>
+                                <p>A university-level textbook on the design and analysis of algorithms and data structures.</p>
+                                <p><span class="badge badge-borrowed">Borrowed</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-102">View details<span class="sr-only"> for Introduction to Algorithms</span></a>
+                                    <button type="button" class="btn btn-sm" disabled>Currently unavailable</button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <div class="cover cover-prog" aria-hidden="true"><span>Learning Python</span></div>
+                            <div class="card-body">
+                                <h3>Learning Python</h3>
+                                <p class="meta">by Mark Lutz</p>
+                                <p class="meta">Programming</p>
+                                <p>A thorough introduction to the Python language, from basic types and loops to modules, classes and exceptions.</p>
+                                <p><span class="badge badge-available">Available</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-104">View details<span class="sr-only"> for Learning Python</span></a>
+                                    <button type="button" class="btn btn-sm">Borrow book<span class="sr-only"> Learning Python</span></button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <img class="cover" src="images/cover-momo.jpg" alt="Cover of Momo" width="391" height="588" loading="lazy">
+                            <div class="card-body">
+                                <h3>Momo</h3>
+                                <p class="meta">by Michael Ende</p>
+                                <p class="meta">Fiction</p>
+                                <p>A novel about a quiet girl who stands up to the men in grey who steal people&#x27;s time.</p>
+                                <p><span class="badge badge-available">Available</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-112">View details<span class="sr-only"> for Momo</span></a>
+                                    <button type="button" class="btn btn-sm">Borrow book<span class="sr-only"> Momo</span></button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <div class="cover cover-fin" aria-hidden="true"><span>Rich Dad Poor Dad</span></div>
+                            <div class="card-body">
+                                <h3>Rich Dad Poor Dad</h3>
+                                <p class="meta">by Robert Kiyosaki</p>
+                                <p class="meta">Finance</p>
+                                <p>Personal finance lessons built around two contrasting views of money and work.</p>
+                                <p><span class="badge badge-borrowed">Borrowed</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-108">View details<span class="sr-only"> for Rich Dad Poor Dad</span></a>
+                                    <button type="button" class="btn btn-sm" disabled>Currently unavailable</button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <div class="cover cover-prog" aria-hidden="true"><span>The Pragmatic Programmer</span></div>
+                            <div class="card-body">
+                                <h3>The Pragmatic Programmer</h3>
+                                <p class="meta">by Andrew Hunt and David Thomas</p>
+                                <p class="meta">Programming</p>
+                                <p>Practical advice on becoming a more effective developer, from debugging habits to designing flexible systems.</p>
+                                <p><span class="badge badge-borrowed">Borrowed</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-103">View details<span class="sr-only"> for The Pragmatic Programmer</span></a>
+                                    <button type="button" class="btn btn-sm" disabled>Currently unavailable</button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <div class="cover cover-self" aria-hidden="true"><span>The Quiet Mind</span></div>
+                            <div class="card-body">
+                                <h3>The Quiet Mind</h3>
+                                <p class="meta">by Olivia Hart</p>
+                                <p class="meta">Self Development</p>
+                                <p>A reflective guide to finding calm and focus in a busy life.</p>
+                                <p><span class="badge badge-available">Available</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-107">View details<span class="sr-only"> for The Quiet Mind</span></a>
+                                    <button type="button" class="btn btn-sm">Borrow book<span class="sr-only"> The Quiet Mind</span></button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="book-card">
+                            <img class="cover" src="images/cover-todds-bedtime.jpg" alt="Cover of Todd&#x27;s Bed Time Stories (Volume One)" width="388" height="600" loading="lazy">
+                            <div class="card-body">
+                                <h3>Todd&#x27;s Bed Time Stories (Volume One)</h3>
+                                <p class="meta">by Clark Dillon Jr.</p>
+                                <p class="meta">Fiction</p>
+                                <p>A collection of bedtime stories for young readers.</p>
+                                <p><span class="badge badge-available">Available</span></p>
+                                <div class="card-actions">
+                                    <a class="btn btn-ghost btn-sm" href="book-details.html#book-109">View details<span class="sr-only"> for Todd&#x27;s Bed Time Stories (Volume One)</span></a>
+                                    <button type="button" class="btn btn-sm">Borrow book<span class="sr-only"> Todd&#x27;s Bed Time Stories (Volume One)</span></button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="example-state" aria-labelledby="noresults-title">
+                <p class="example-label">Example state: a search with no results</p>
+                <div class="empty-state">
+                    <h2 id="noresults-title">No books found</h2>
+                    <p>No books match your search. Check the spelling, try another title or author, or choose All categories.</p>
+                    <a class="btn btn-ghost" href="books.html">Clear search</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <section aria-labelledby="about-title">
+                <h2 id="about-title">About PAPER ROOM</h2>
+                <p>PAPER ROOM is an online library that offers a wide range of books for readers of all ages and interests. Our mission is to provide easy access to knowledge and entertainment through our extensive collection of books.</p>
+            </section>
+            <p class="copyright">&copy; 2026 PAPER ROOM. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in — PAPER ROOM</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.jpg" alt="PAPER ROOM logo" />
+        <span class="brand-text">
+          <span class="brand-name">PAPER ROOM</span>
+          <span class="brand-tag">Online Library</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="books.html">Catalogue</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><a href="login.html" aria-current="page">Log in</a></li>
+          <li><span class="role-tag">Guest view</span></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main">
+    <section class="form-card auth-card" aria-labelledby="login-heading">
+      <h1 id="login-heading">Log in</h1>
+      <p class="hint">Sign in to access your account or manage the library catalogue.</p>
+
+      <div id="auth-message" role="alert" aria-live="polite" hidden></div>
+
+      <form id="login-form" class="form-stack" novalidate>
+        <div class="field">
+          <label for="login-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="name@example.com"
+            required
+          />
+          <p class="hint" id="login-email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required
+          />
+          <p class="hint" id="login-password-error" hidden></p>
+        </div>
+
+        <fieldset>
+          <legend>Log in as <span class="req" aria-hidden="true">*</span></legend>
+          <div class="radio-row">
+            <label for="login-role-user">
+              <input id="login-role-user" name="role" type="radio" value="User" checked />
+              User
+            </label>
+            <label for="login-role-admin">
+              <input id="login-role-admin" name="role" type="radio" value="Admin" />
+              Admin
+            </label>
+          </div>
+          <p class="hint">Prototype only: the role selector shows the two kinds of account.</p>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Log in</button>
+          <a href="index.html" class="btn btn-ghost">Back to home</a>
+        </div>
+      </form>
+
+      <div class="form-links">
+        <p>New here? <a href="signup.html">Create an account</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <h2>About PAPER ROOM</h2>
+      <p>
+        PAPER ROOM is an online library that offers a wide range of books for readers of all ages
+        and interests. Our mission is to provide easy access to knowledge and entertainment through
+        our extensive collection of books.
+      </p>
+      <p class="copyright">&copy; 2026 PAPER ROOM. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

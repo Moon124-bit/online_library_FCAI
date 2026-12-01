@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Your borrowed books and a Return Book control.">
+    <title>My borrowed books | PAPER ROOM</title>
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo.jpg" alt="" width="56" height="56">
+                <span class="brand-text">
+                    <span class="brand-name">PAPER ROOM</span>
+                    <span class="brand-tag">Online Library</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Catalogue</a></li>
+                    <li><a href="my-books.html" aria-current="page">My Borrowed Books</a></li>
+                </ul>
+            </nav>
+            <span class="role-tag">User view</span>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-head" aria-labelledby="mybooks-title">
+            <div class="wrap page-head-inner single">
+                <div>
+                    <h1 id="mybooks-title">My borrowed books</h1>
+                    <p>See the books you have borrowed and return them when you are done.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap section">
+            <div class="table-wrap" role="region" aria-labelledby="current-caption" tabindex="0">
+                <table>
+                    <caption id="current-caption">Currently borrowed (3)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Title</th>
+                                <th scope="col">Author</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                    <tbody>
+                            <tr>
+                                <td>Clean Code</td>
+                                <td>Robert C. Martin</td>
+                                <td><span class="badge badge-borrowed">Borrowed</span></td>
+                                <td><button type="button" class="btn btn-sm">Return book<span class="sr-only"> Clean Code</span></button></td>
+                            </tr>
+                            <tr>
+                                <td>The Pragmatic Programmer</td>
+                                <td>Andrew Hunt and David Thomas</td>
+                                <td><span class="badge badge-borrowed">Borrowed</span></td>
+                                <td><button type="button" class="btn btn-sm">Return book<span class="sr-only"> The Pragmatic Programmer</span></button></td>
+                            </tr>
+                            <tr>
+                                <td>Introduction to Algorithms</td>
+                                <td>Thomas H. Cormen</td>
+                                <td><span class="badge badge-borrowed">Borrowed</span></td>
+                                <td><button type="button" class="btn btn-sm">Return book<span class="sr-only"> Introduction to Algorithms</span></button></td>
+                            </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <section class="example-state" aria-labelledby="after-title">
+                <p class="example-label">Example state: the list after returning a book</p>
+                <h2 id="after-title" class="sr-only">After returning a book</h2>
+                <div class="table-wrap" role="region" aria-labelledby="after-caption" tabindex="0">
+                    <table>
+                        <caption id="after-caption">Borrowing history</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Title</th>
+                                <th scope="col">Author</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Clean Code</td>
+                                <td>Robert C. Martin</td>
+                                <td><span class="badge badge-returned">Returned</span></td>
+                                <td><a class="btn btn-ghost btn-sm" href="book-details.html#book-101">Borrow again<span class="sr-only"> Clean Code</span></a></td>
+                            </tr>
+                            <tr>
+                                <td>The Pragmatic Programmer</td>
+                                <td>Andrew Hunt and David Thomas</td>
+                                <td><span class="badge badge-borrowed">Borrowed</span></td>
+                                <td><button type="button" class="btn btn-sm">Return book<span class="sr-only"> The Pragmatic Programmer</span></button></td>
+                            </tr>
+                            <tr>
+                                <td>Introduction to Algorithms</td>
+                                <td>Thomas H. Cormen</td>
+                                <td><span class="badge badge-borrowed">Borrowed</span></td>
+                                <td><button type="button" class="btn btn-sm">Return book<span class="sr-only"> Introduction to Algorithms</span></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="example-state" aria-labelledby="empty-title">
+                <p class="example-label">Example state: no borrowed books</p>
+                <div class="empty-state">
+                    <h2 id="empty-title">You have no borrowed books</h2>
+                    <p>Books you borrow will appear here. Browse the catalogue to find your next read.</p>
+                    <a class="btn" href="books.html">Browse the catalogue</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <section aria-labelledby="about-title">
+                <h2 id="about-title">About PAPER ROOM</h2>
+                <p>PAPER ROOM is an online library that offers a wide range of books for readers of all ages and interests. Our mission is to provide easy access to knowledge and entertainment through our extensive collection of books.</p>
+            </section>
+            <p class="copyright">&copy; 2026 PAPER ROOM. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

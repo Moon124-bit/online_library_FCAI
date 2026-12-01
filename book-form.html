@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Add a new book or edit an existing one.">
+    <title>Add or edit a book | PAPER ROOM</title>
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo.jpg" alt="" width="56" height="56">
+                <span class="brand-text">
+                    <span class="brand-name">PAPER ROOM</span>
+                    <span class="brand-tag">Online Library</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="admin-books.html" aria-current="page">Admin Dashboard</a></li>
+                </ul>
+            </nav>
+            <span class="role-tag">Admin view</span>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-head" aria-labelledby="form-title">
+            <div class="wrap page-head-inner single">
+                <div>
+                    <h1 id="form-title">Add or edit a book</h1>
+                    <p>Fill in the details below. When you edit a book, its current details appear here. The Book ID is created by the system.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap section">
+            <form class="form-card form-stack" action="#" method="post">
+                <p class="hint"><span class="req" aria-hidden="true">*</span> marks a required field.</p>
+                <fieldset class="form-stack">
+                    <legend>Book information</legend>
+                    <div class="field">
+                        <label for="title">Title <span class="req" aria-hidden="true">*</span></label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+                    <div class="field">
+                        <label for="author">Author <span class="req" aria-hidden="true">*</span></label>
+                        <input type="text" id="author" name="author" required>
+                    </div>
+                    <div class="field">
+                        <label for="category">Category <span class="req" aria-hidden="true">*</span></label>
+                        <select id="category" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="computer-science">Computer Science</option>
+                            <option value="fiction">Fiction</option>
+                            <option value="finance">Finance</option>
+                            <option value="programming">Programming</option>
+                            <option value="science">Science</option>
+                            <option value="self-development">Self Development</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="description">Description <span class="req" aria-hidden="true">*</span></label>
+                        <textarea id="description" name="description" rows="5" required></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="status">Status <span class="req" aria-hidden="true">*</span></label>
+                        <select id="status" name="status" required>
+                            <option value="">Select a status</option>
+                            <option value="available">Available</option>
+                            <option value="borrowed">Borrowed</option>
+                        </select>
+                    </div>
+                </fieldset>
+                <div class="form-actions">
+                    <button type="submit" class="btn">Save book</button>
+                    <button type="reset" class="btn btn-ghost">Clear form</button>
+                    <a href="admin-books.html">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <section aria-labelledby="about-title">
+                <h2 id="about-title">About PAPER ROOM</h2>
+                <p>PAPER ROOM is an online library that offers a wide range of books for readers of all ages and interests. Our mission is to provide easy access to knowledge and entertainment through our extensive collection of books.</p>
+            </section>
+            <p class="copyright">&copy; 2026 PAPER ROOM. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

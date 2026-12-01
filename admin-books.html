@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage the PAPER ROOM book catalogue.">
+    <title>Admin dashboard | PAPER ROOM</title>
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo.jpg" alt="" width="56" height="56">
+                <span class="brand-text">
+                    <span class="brand-name">PAPER ROOM</span>
+                    <span class="brand-tag">Online Library</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="admin-books.html" aria-current="page">Admin Dashboard</a></li>
+                </ul>
+            </nav>
+            <span class="role-tag">Admin view</span>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-head" aria-labelledby="admin-title">
+            <div class="wrap page-head-inner single">
+                <div>
+                    <h1 id="admin-title">Admin dashboard</h1>
+                    <p>Add, edit and delete the books in the library. Borrowed books cannot be deleted.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap section">
+            <div class="toolbar">
+                <p>12 books in the catalogue</p>
+                <a class="btn" href="book-form.html">Add new book</a>
+            </div>
+            <div class="table-wrap" role="region" aria-labelledby="admin-caption" tabindex="0">
+                <table>
+                    <caption id="admin-caption">All books</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Book ID</th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Author</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>Clean Code</td>
+                            <td>Robert C. Martin</td>
+                            <td>Programming</td>
+                            <td><span class="badge badge-borrowed">Borrowed</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> Clean Code</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm" disabled title="A borrowed book cannot be deleted">Delete<span class="sr-only"> Clean Code (unavailable while borrowed)</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>Introduction to Algorithms</td>
+                            <td>Thomas H. Cormen</td>
+                            <td>Computer Science</td>
+                            <td><span class="badge badge-borrowed">Borrowed</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> Introduction to Algorithms</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm" disabled title="A borrowed book cannot be deleted">Delete<span class="sr-only"> Introduction to Algorithms (unavailable while borrowed)</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>103</td>
+                            <td>The Pragmatic Programmer</td>
+                            <td>Andrew Hunt and David Thomas</td>
+                            <td>Programming</td>
+                            <td><span class="badge badge-borrowed">Borrowed</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> The Pragmatic Programmer</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm" disabled title="A borrowed book cannot be deleted">Delete<span class="sr-only"> The Pragmatic Programmer (unavailable while borrowed)</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>104</td>
+                            <td>Learning Python</td>
+                            <td>Mark Lutz</td>
+                            <td>Programming</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> Learning Python</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm">Delete<span class="sr-only"> Learning Python</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>105</td>
+                            <td>A Brief History of Time</td>
+                            <td>Stephen Hawking</td>
+                            <td>Science</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> A Brief History of Time</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm">Delete<span class="sr-only"> A Brief History of Time</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>106</td>
+                            <td>Atomic Habits</td>
+                            <td>James Clear</td>
+                            <td>Self Development</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> Atomic Habits</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm">Delete<span class="sr-only"> Atomic Habits</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>107</td>
+                            <td>The Quiet Mind</td>
+                            <td>Olivia Hart</td>
+                            <td>Self Development</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> The Quiet Mind</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm">Delete<span class="sr-only"> The Quiet Mind</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>108</td>
+                            <td>Rich Dad Poor Dad</td>
+                            <td>Robert Kiyosaki</td>
+                            <td>Finance</td>
+                            <td><span class="badge badge-borrowed">Borrowed</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> Rich Dad Poor Dad</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm" disabled title="A borrowed book cannot be deleted">Delete<span class="sr-only"> Rich Dad Poor Dad (unavailable while borrowed)</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>109</td>
+                            <td>Todd&#x27;s Bed Time Stories (Volume One)</td>
+                            <td>Clark Dillon Jr.</td>
+                            <td>Fiction</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> Todd&#x27;s Bed Time Stories (Volume One)</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm">Delete<span class="sr-only"> Todd&#x27;s Bed Time Stories (Volume One)</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>110</td>
+                            <td>Bed Time Stories: Uncle Wiggily&#x27;s Travels</td>
+                            <td>Howard R. Garis</td>
+                            <td>Fiction</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> Bed Time Stories: Uncle Wiggily&#x27;s Travels</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm">Delete<span class="sr-only"> Bed Time Stories: Uncle Wiggily&#x27;s Travels</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>111</td>
+                            <td>I Live in Your Basement!</td>
+                            <td>R.L. Stine</td>
+                            <td>Fiction</td>
+                            <td><span class="badge badge-borrowed">Borrowed</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> I Live in Your Basement!</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm" disabled title="A borrowed book cannot be deleted">Delete<span class="sr-only"> I Live in Your Basement! (unavailable while borrowed)</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>112</td>
+                            <td>Momo</td>
+                            <td>Michael Ende</td>
+                            <td>Fiction</td>
+                            <td><span class="badge badge-available">Available</span></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-sm" href="book-form.html">Edit<span class="sr-only"> Momo</span></a>
+                                    <button type="button" class="btn btn-ghost btn-sm">Delete<span class="sr-only"> Momo</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <section aria-labelledby="about-title">
+                <h2 id="about-title">About PAPER ROOM</h2>
+                <p>PAPER ROOM is an online library that offers a wide range of books for readers of all ages and interests. Our mission is to provide easy access to knowledge and entertainment through our extensive collection of books.</p>
+            </section>
+            <p class="copyright">&copy; 2026 PAPER ROOM. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
